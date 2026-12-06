@@ -9,7 +9,7 @@ public class Gun : MonoBehaviour
 
     [SerializeField] private Animator armAnimator;
 
-    
+
 
 
     // 10f é a quantidade de balas que o player tem, quando chegar a 0 ele não vai mais atirar
@@ -18,7 +18,7 @@ public class Gun : MonoBehaviour
 
     void Update()
     {
-        if(Input.GetKeyDown(KeyCode.R))
+        if (Input.GetKeyDown(KeyCode.R))
         {
             Reload();
         }
@@ -73,8 +73,7 @@ public class Gun : MonoBehaviour
         }
 
 
-        
+
     }
 
 }
-
