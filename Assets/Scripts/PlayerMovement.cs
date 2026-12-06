@@ -29,7 +29,7 @@ public class PlayerMovement : MonoBehaviour
             moveSpeed = 6f;
         }
 
-        if (Input.GetKey(KeyCode.K))
+        if (Input.GetKey(KeyCode.T))
         {
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }

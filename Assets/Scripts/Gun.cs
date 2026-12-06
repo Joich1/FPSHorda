@@ -1,4 +1,3 @@
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class Gun : MonoBehaviour
@@ -6,15 +5,10 @@ public class Gun : MonoBehaviour
     [SerializeField] private float range = 100f;
     [SerializeField] private float damage = 25f;
     [SerializeField] private Transform FireOrigin;
-
     [SerializeField] private Animator armAnimator;
 
-
-
-
-    // 10f é a quantidade de balas que o player tem, quando chegar a 0 ele não vai mais atirar
+    // Quantidade de balas; quando chega a 0, não atira mais
     [SerializeField] private int ammunition = 10;
-
 
     void Update()
     {
@@ -22,6 +16,7 @@ public class Gun : MonoBehaviour
         {
             Reload();
         }
+
         if (Input.GetMouseButtonDown(0))
         {
             Shoot();
@@ -36,13 +31,6 @@ public class Gun : MonoBehaviour
 
     private void Shoot()
     {
-
-        if (armAnimator != null)
-        {
-            armAnimator.SetTrigger("Shoot");
-        }
-
-
         // Se não tem bala, já avisa e sai da função antes de atirar
         if (ammunition <= 0)
         {
@@ -52,6 +40,11 @@ public class Gun : MonoBehaviour
 
         // Gasta 1 bala
         ammunition--;
+
+        if (armAnimator != null)
+        {
+            armAnimator.SetTrigger("Shoot");
+        }
 
         RaycastHit hit;
         Vector3 origin = FireOrigin != null ? FireOrigin.position : transform.position;
@@ -71,9 +64,5 @@ public class Gun : MonoBehaviour
                 Debug.Log("acertou: " + hit.collider.name + " mas não é inimigo, " + "faltam " + ammunition + " balas");
             }
         }
-
-
-
     }
-
-}
+}   
