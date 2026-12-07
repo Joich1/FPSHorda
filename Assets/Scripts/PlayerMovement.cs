@@ -10,20 +10,25 @@ public class PlayerMovement : MonoBehaviour
     private CharacterController controller;
     private Vector3 velocity;
 
+    [SerializeField] private Animator armAnimator;
+    private void Start()
+    {
+        armAnimator = gameObject.GetComponentInChildren<Animator>();
+    }
 
-    //awake é chamado antes do start, é usado para inicializar variáveis e estados antes do jogo começar.
     private void Awake()
     {
         controller = GetComponent<CharacterController>();
     }
 
-    void Update()
+    private void Update()
     {
+        bool isShiftPressed = Input.GetKey(KeyCode.LeftShift);
 
-        if (Input.GetKey(KeyCode.LeftShift))
+        if (isShiftPressed)
         {
             moveSpeed = 12f;
-        } 
+        }
         else
         {
             moveSpeed = 6f;
@@ -34,9 +39,9 @@ public class PlayerMovement : MonoBehaviour
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
 
-        if(Input.GetKeyDown(KeyCode.Space))
+        if (Input.GetKeyDown(KeyCode.Space) && controller.isGrounded)
         {
-            velocity.y = Mathf.Sqrt(-2f * gravity * 1.5f); // altura do pulo
+            velocity.y = Mathf.Sqrt(-2f * gravity * 1.5f);
         }
 
         float moveX = Input.GetAxis("Horizontal");
@@ -45,9 +50,18 @@ public class PlayerMovement : MonoBehaviour
         Vector3 moveDirection = transform.right * moveX + transform.forward * moveZ;
         controller.Move(moveDirection * moveSpeed * Time.deltaTime);
 
-        if(controller.isGrounded && velocity.y < 0)
+        bool isMoving = moveDirection.sqrMagnitude > 0.01f;
+        bool isRunningNow = isShiftPressed && isMoving;
+
+        if (armAnimator != null)
         {
-            velocity.y = -2f; // Mantém o jogador no chão
+            armAnimator.SetBool("IsMoving", isMoving);
+            armAnimator.SetBool("IsRunning", isRunningNow);
+        }
+
+        if (controller.isGrounded && velocity.y < 0)
+        {
+            velocity.y = -2f;
         }
 
         velocity.y += gravity * Time.deltaTime;
