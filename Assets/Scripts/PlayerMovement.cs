@@ -39,7 +39,8 @@ public class PlayerMovement : MonoBehaviour
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
 
-        if (Input.GetKeyDown(KeyCode.Space) && controller.isGrounded)
+        //mudar isso depois, não deixe ele pular infinitamente
+        if (Input.GetKeyDown(KeyCode.Space) /* && controller.isGrounded */)
         {
             velocity.y = Mathf.Sqrt(-2f * gravity * 1.5f);
         }

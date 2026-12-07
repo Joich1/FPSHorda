@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class PlayerLook : MonoBehaviour
 {
+    [Header("Sensitivity Settings")]
     [SerializeField] private float mouseSensitivity = 150f;
     [SerializeField] private Transform cameraTransform;
 
