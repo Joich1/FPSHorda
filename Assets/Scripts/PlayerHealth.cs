@@ -2,15 +2,44 @@ using UnityEngine;
 
 public class PlayerHealth : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+
+    [SerializeField] private float maxHealth = 100f;
+
+    private float currentHealth;
+    private bool isDead = false;
+
+    private void Awake()
     {
-        
+        currentHealth = maxHealth;
     }
 
-    // Update is called once per frame
-    void Update()
+    private void takeDamage(float amount)
     {
-        
+        if(isDead == true || amount <= 0f)
+        {
+            currentHealth -= amount;
+            currentHealth = Mathf.Max(0f, currentHealth);
+            Debug.Log(amount + " dano. " + "vida: " + currentHealth);
+
+            if (currentHealth <= 0f)
+            {
+                Die();
+            }
+        }
     }
+
+    private void Die()
+    {
+         if(isDead) return;
+
+         isDead = true;
+         Debug.Log("morreu");
+
+         Cursor.lockState = CursorLockMode.None;
+         Cursor.visible = true;
+
+         Time.timeScale = 0f;
+
+    }
+
 }
