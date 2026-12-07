@@ -14,9 +14,9 @@ public class Gun : MonoBehaviour
 
     [Header("Munição")]
     // Quantidade de balas; quando chega a 0, não atira mais
-    [SerializeField] private int ammunition = 10;
+    [SerializeField] private int ammunition = 15;
 
-    private int maxAmmunition = 10;
+    private int maxAmmunition = 15;
     private float nextfireTime = 0f;
     private float reloadFinishTime = 0f;
 
