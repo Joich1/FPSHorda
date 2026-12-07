@@ -6,7 +6,7 @@ public class WaveSpawner : MonoBehaviour
     [SerializeField] private Enemy enemyPrefab;
     [SerializeField] private Transform[] spawnPoints;
     [SerializeField] private int startingEnemies = 3;
-    [SerializeField] private int enemiesIncreasePerWave = 2;
+    [SerializeField] private int enemiesIncreasePerWave = 3;
     [SerializeField] private float timeBetweenSpawns = 1.5f;
     [SerializeField] private float timeBetweenWaves = 3f;
 
