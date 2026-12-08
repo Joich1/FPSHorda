@@ -1446,7 +1446,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   maxHealth: 100
   moveSpeed: 0
-  damage: 10
+  attackDamage: 15
   attackRange: 1.6
   attackCooldown: 1.5
 --- !u!65 &1135856170
@@ -1721,7 +1721,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   maxHealth: 100
   moveSpeed: 0
-  damage: 10
+  attackDamage: 15
   attackRange: 1.6
   attackCooldown: 1.5
 --- !u!65 &1205892962
@@ -1975,6 +1975,7 @@ GameObject:
   - component: {fileID: 1232651844}
   - component: {fileID: 1232651845}
   - component: {fileID: 1232651846}
+  - component: {fileID: 1232651847}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -2132,6 +2133,19 @@ MonoBehaviour:
   moveSpeed: 6
   gravity: -20
   armAnimator: {fileID: 1498688618}
+--- !u!114 &1232651847
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1232651839}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95c74b03c4ef9db49a7594d28d542d33, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  maxHealth: 100
 --- !u!1 &1297884545
 GameObject:
   m_ObjectHideFlags: 0
@@ -2533,7 +2547,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   maxHealth: 100
   moveSpeed: 0
-  damage: 10
+  attackDamage: 15
   attackRange: 1.6
   attackCooldown: 1.5
 --- !u!1 &1698158089
