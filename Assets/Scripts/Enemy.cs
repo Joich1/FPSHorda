@@ -5,8 +5,14 @@ public class Enemy : MonoBehaviour
 {
     public event Action<Enemy> OnEnemyDied;
 
+    [Header("vida inimigo")]
     [SerializeField] private float maxHealth = 100f;
     [SerializeField] private float moveSpeed = 3f;
+
+    [Header("Dano")]
+    [SerializeField] private float damage = 10f;
+    [SerializeField] private float attackRange = 1.6f;
+    [SerializeField] private float attackCooldown = 1.5f;
 
     private float currentHealth;
     private Transform playerTarget;
