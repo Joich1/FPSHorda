@@ -41,14 +41,18 @@ public class Enemy : MonoBehaviour
 
         if (distance > 0.01f)
         {
-            transform.position += flatDirection.normalized * moveSpeed * Time.deltaTime;
+            transform.LookAt(new Vector3(playerTarget.position.x, transform.position.y, playerTarget.position.z));
         }
 
-        if(distance > attackRange)
+        if(distance <= attackRange)
         {
-            if(distance > 0.01f)
+            if(distance > 0=.01f)
             {
-                transform.position += flatDirection.normalized * moveSpeed * Time.deltaTime;
+                
+            }
+            else
+            {
+                TryAttackPlayer();
             }
         }
     }
