@@ -13,7 +13,7 @@ public class PlayerHealth : MonoBehaviour
     }
 
     // metodo publico chamado pelo inimigo quando ele acerta um ataque
-    private void takeDamage(float amount)
+    public void TakeDamage(float amount)
     {
         if(isDead == true || amount <= 0f)
         {
