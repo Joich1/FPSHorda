@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PlayerHealth : MonoBehaviour
 {
@@ -47,6 +48,13 @@ public class PlayerHealth : MonoBehaviour
 
     }
 
-    public
+    public void RestartLevel()
+    {
+        Time.timeScale = 1f;
+        isDead = false;
+        currentHealth = maxHealth;
+
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
 
 }

@@ -1,6 +1,4 @@
-using System.Linq.Expressions;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 [RequireComponent(typeof(CharacterController))]
 public class PlayerMovement : MonoBehaviour
@@ -22,6 +20,7 @@ public class PlayerMovement : MonoBehaviour
     private void Awake()
     {
         controller = GetComponent<CharacterController>();
+        playerHealth = GetComponent<PlayerHealth>();
     }
 
     private void Update()
@@ -37,9 +36,12 @@ public class PlayerMovement : MonoBehaviour
             moveSpeed = 6f;
         }
 
-        if (Input.GetKey(KeyCode.T))
+        if (Input.GetKeyDown(KeyCode.T))
         {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            if (playerHealth != null)
+            {
+                playerHealth.RestartLevel();
+            }
         }
 
         //mudar isso depois, não deixe ele pular infinitamente
