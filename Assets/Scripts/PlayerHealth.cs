@@ -4,7 +4,6 @@ public class PlayerHealth : MonoBehaviour
 {
 
     [SerializeField] private float maxHealth = 100f;
-
     private float currentHealth;
     private bool isDead = false;
 
@@ -13,6 +12,7 @@ public class PlayerHealth : MonoBehaviour
         currentHealth = maxHealth;
     }
 
+    // metodo publico chamado pelo inimigo quando ele acerta um ataque
     private void takeDamage(float amount)
     {
         if(isDead == true || amount <= 0f)
