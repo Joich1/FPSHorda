@@ -10,12 +10,14 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float moveSpeed = 3f;
 
     [Header("Dano")]
-    [SerializeField] private float damage = 10f;
+    [SerializeField] private float attackDamage = 15;
     [SerializeField] private float attackRange = 1.6f;
     [SerializeField] private float attackCooldown = 1.5f;
 
     private float currentHealth;
+    private float nextAttackTime = 0f;
     private Transform playerTarget;
+    private PlayerHealth playerHealth;
 
     private void Awake()
     {
@@ -25,6 +27,7 @@ public class Enemy : MonoBehaviour
         if (playerObj != null)
         {
             playerTarget = playerObj.transform;
+            playerHealth = playerObj.GetComponent<PlayerHealth>();
         }
     }
 
@@ -32,14 +35,32 @@ public class Enemy : MonoBehaviour
     {
         if (playerTarget == null) return;
 
-        Vector3 direction = (playerTarget.position - transform.position);
-        direction.y = 0f;
+        Vector3 toPlayer = playerTarget.position - transform.position;
+        Vector3 flatDirection = new Vector3(toPlayer.x, 0f, toPlayer.z);
+        float distance = flatDirection.magnitude;
 
-        if (direction.sqrMagnitude > 0.01f)
+        if (distance > 0.01f)
         {
-            transform.position += direction.normalized * moveSpeed * Time.deltaTime;
-            transform.LookAt(new Vector3(playerTarget.position.x, transform.position.y, playerTarget.position.z));
+            transform.position += flatDirection.normalized * moveSpeed * Time.deltaTime;
         }
+
+        if(distance > attackRange)
+        {
+            if(distance > 0.01f)
+            {
+                transform.position += flatDirection.normalized * moveSpeed * Time.deltaTime;
+            }
+        }
+    }
+
+    private void TryAttackPlayer()
+    {
+        if(Time.time < nextAttackTime || playerHealth == null)
+        {
+            return;
+        }
+        nextAttackTime = Time.time + attackCooldown;
+        playerHealth.TakeDamage(attackDamage);
     }
 
     public void TakeDamage(float amount)
