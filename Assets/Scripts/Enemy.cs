@@ -11,7 +11,8 @@ public class Enemy : MonoBehaviour
 
     [Header("Dano")]
     [SerializeField] private float attackDamage = 15f;
-    [SerializeField] private float attackRange = 1.6f;
+    [SerializeField] private float attackRangeX = 1.6f;
+    [SerializeField] private float attackRangeZ = 1.6f;
     [SerializeField] private float attackCooldown = 1.5f;
 
     private float currentHealth;
@@ -45,7 +46,7 @@ public class Enemy : MonoBehaviour
         }
 
         // Se estiver longe, anda até o jogador; se já chegou no alcance, ataca
-        if (distance > attackRange)
+        if (distance > attackRangeX && distance > attackRangeZ)
         {
             if (distance > 0.01f)
             {
