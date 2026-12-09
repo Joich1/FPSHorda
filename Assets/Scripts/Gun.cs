@@ -26,6 +26,11 @@ public class Gun : MonoBehaviour
         maxAmmunition = ammunition;
     }
 
+    public int GetAmmo()
+    {
+        return ammunition;
+    }
+
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.R))
