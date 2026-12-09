@@ -14,6 +14,11 @@ public class WaveSpawner : MonoBehaviour
     private int aliveEnemies = 0;
     private bool isSpawningWave = false;
 
+    public int GetWave()
+    {
+        return currentWave;
+    }
+
     private void Start()
     {
         StartCoroutine(StartNextWave());

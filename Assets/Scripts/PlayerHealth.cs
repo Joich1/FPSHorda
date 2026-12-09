@@ -8,6 +8,12 @@ public class PlayerHealth : MonoBehaviour
     private float currentHealth;
     private bool isDead = false;
 
+    public int GetHealth()
+    {
+        return (int)currentHealth;
+    }
+
+
     private void Awake()
     {
         currentHealth = maxHealth;
@@ -30,12 +36,6 @@ public class PlayerHealth : MonoBehaviour
             Die();
         }
     }
-
-    public int GetHealth()
-    {
-        return (int)currentHealth;
-    }
-
     private void Die()
     {
         if (isDead)
