@@ -26,7 +26,7 @@ public class GameHud : MonoBehaviour
         }
         if(waveSpawner != null && waveText != null)
         {
-            waveText.text = waveSpawner.GetWave().ToString();
+            waveText.text = "Wave: " + waveSpawner.GetWave();
         }
     }
 }
