@@ -39,23 +39,27 @@ public class Enemy : MonoBehaviour
         Vector3 toPlayer = playerTarget.position - transform.position;
         Vector3 flatDirection = new Vector3(toPlayer.x, 0f, toPlayer.z);
         float distance = flatDirection.magnitude;
+        float heightDifference = Mathf.Abs(toPlayer.y);
 
         if (distance > 0.01f)
         {
             transform.LookAt(new Vector3(playerTarget.position.x, transform.position.y, playerTarget.position.z));
         }
 
+        bool horizontalRange = distance <= attackRangeX;
+        bool verticalRange = heightDifference <= attackRangeZ;
+
         // Se estiver longe, anda até o jogador; se já chegou no alcance, ataca
-        if (distance > attackRangeX && distance > attackRangeZ)
+        if (verticalRange && horizontalRange)
+        {
+            TryAttackPlayer();
+        }
+        else if( distance > attackRangeX)
         {
             if (distance > 0.01f)
             {
                 transform.position += flatDirection.normalized * moveSpeed * Time.deltaTime;
             }
-        }
-        else
-        {
-            TryAttackPlayer();
         }
     }
 
