@@ -11,8 +11,8 @@ public class Enemy : MonoBehaviour
 
     [Header("Dano")]
     [SerializeField] private float attackDamage = 15f;
-    [SerializeField] private float attackRangeX = 1.6f;
-    [SerializeField] private float attackRangeZ = 1.6f;
+    [SerializeField] private float attackRangeX = 1.5f;
+    [SerializeField] private float attackRangeZ = 1.5f;
     [SerializeField] private float attackCooldown = 1.5f;
 
     private float currentHealth;
