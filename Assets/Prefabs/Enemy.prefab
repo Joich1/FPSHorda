@@ -129,7 +129,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   maxHealth: 100
   moveSpeed: 3
-  attackDamage: 0
+  attackDamage: 15
   attackRangeX: 1.6
   attackRangeZ: 1.6
   attackCooldown: 1.5
